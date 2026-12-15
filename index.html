@@ -184,7 +184,7 @@ h2{font-family:'Aref Ruqaa',serif;color:var(--gold);margin:0 0 10px;font-size:1.
 <script>
 /* ===== عدّل هنا فقط ===== */
 const CFG={
-  title:"دعوة زفاف",
+  title:"دعوة زواج",
   countTitle:"باقي على الفرح",
   groomFamily:"",    // مثال: آل محمد
   brideFamily:"",
@@ -201,14 +201,14 @@ const CFG={
   footer:"نتشرف بحضوركم",
   video:"",                   // فيديو اختياري كخلفية للغلاف، مثل intro.mp4 (ارفعه بجانب الصفحة)
   cover:"",                   // صورة غلاف اختيارية مرفوعة بجانب الصفحة مثل cover.jpg
-  music:""                    // مثل music.mp3
+  music:"music.mp3"                    // مثل music.mp3
 };
 /* ======================== */
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search).get('to');
 if(q){$('toLine').innerHTML='إلى: <span class="to"></span>';$('toLine').querySelector('.to').textContent=q}
 $('names').innerHTML=CFG.groom+'<span class="amp">&</span>'+CFG.bride;
-$('fam').innerHTML=(CFG.groomFamily&&CFG.brideFamily?'يتشرف '+CFG.groomFamily+' و'+CFG.brideFamily+'<br>':'')+'بدعوتكم لحضور حفل زفاف';
+$('fam').innerHTML=CFG.groomFamily&&CFG.brideFamily?'يتشرف '+CFG.groomFamily+' و'+CFG.brideFamily+'<br>بدعوتكم لحضور زواج':'يتشرفون بدعوتكم لحضور زواج';
 $('dt').textContent=CFG.dateText;$('foot').textContent=CFG.footer;
 $('place').textContent=CFG.place;$('city').textContent=CFG.city;$('ttl').textContent=CFG.title;$('ct').textContent=CFG.countTitle;$('map').href=CFG.map;
 if(CFG.video){const v=document.createElement('video');v.src=CFG.video;v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';$('hero').prepend(v);$('hero').classList.add('vid')}
